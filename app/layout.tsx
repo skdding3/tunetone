@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TUNETONE - 패션 쇼핑몰",
-  description: "TuneTone 패션 쇼핑몰",
+  title: "TUNETONE!",
+  description: "TuneTone 악기 굿즈 전문 쇼핑몰",
   viewport: "width=device-width, initial-scale=1, maximum-scale=5",
 };
 

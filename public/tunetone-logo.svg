@@ -1,29 +1,29 @@
-<svg width="200" height="80" viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="200" height="80" viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
   <!-- Icon: Crossed musical instruments -->
   <g transform="translate(100, 18)">
     <!-- Left element: Tuning fork (angled up-left) -->
     <g transform="translate(-20, 8) rotate(-20)">
       <!-- Base circle with hole -->
-      <circle cx="0" cy="12" r="5" fill="black"/>
-      <circle cx="0" cy="12" r="2" fill="white"/>
+      <circle cx="0" cy="12" r="5" fill="white" stroke="none"/>
+      <circle cx="0" cy="12" r="2" fill="black" stroke="none"/>
       <!-- Two parallel curved prongs -->
-      <path d="M-3 12 Q-4 8 -5 0" stroke="black" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      <path d="M3 12 Q4 8 5 0" stroke="black" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M-3 12 Q-4 8 -5 0" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M3 12 Q4 8 5 0" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
     </g>
     
     <!-- Right element: Guitar neck (angled up-right) -->
     <g transform="translate(20, 8) rotate(20)">
       <!-- Neck shape -->
-      <rect x="-4" y="0" width="8" height="18" rx="1" fill="black"/>
+      <rect x="-4" y="0" width="8" height="18" rx="1" fill="white" stroke="none"/>
       <!-- Three dots near upper right tip -->
-      <circle cx="2" cy="3" r="1.5" fill="black"/>
-      <circle cx="2" cy="6" r="1.5" fill="black"/>
-      <circle cx="2" cy="9" r="1.5" fill="black"/>
+      <circle cx="2" cy="3" r="1.5" fill="white" stroke="none"/>
+      <circle cx="2" cy="6" r="1.5" fill="white" stroke="none"/>
+      <circle cx="2" cy="9" r="1.5" fill="white" stroke="none"/>
     </g>
   </g>
   
   <!-- Text: TuneTone -->
-  <text x="100" y="58" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="black" letter-spacing="0.5">
+  <text x="100" y="58" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="white" letter-spacing="0.5">
     TuneTone
   </text>
 </svg>

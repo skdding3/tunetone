@@ -4,62 +4,62 @@ import Image from "next/image";
 const newProducts = [
   {
     id: 1,
-    name: "Arden Wool Long Coat(2 color)",
-    price: 139000,
-    image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=400&h=500&fit=crop",
-    colors: ["#545353", "#000000"],
+    name: "Fender Premium Leather Guitar Strap",
+    price: 89000,
+    image: "https://images.unsplash.com/photo-1511735111819-9a3f7709049c?w=400&h=500&fit=crop",
+    models: ["Brown", "Black"],
   },
   {
     id: 2,
-    name: "Lumin Off-Shoulder Knit",
-    price: 42000,
-    image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&h=500&fit=crop",
-    colors: ["#C7C7C7"],
+    name: "Dunlop Tortex Standard Picks (12개)",
+    price: 12000,
+    image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=500&fit=crop",
+    models: ["0.73mm", "0.88mm", "1.0mm"],
   },
   {
     id: 3,
-    name: "Vellum Shirring Top(기모, 4 color)",
-    price: 31800,
-    image: "https://images.unsplash.com/photo-1594633313593-bab3825d0caf?w=400&h=500&fit=crop",
-    colors: ["#574C4C", "#808080", "#424242", "#000000"],
+    name: "Planet Waves Instrument Cable 3m",
+    price: 35000,
+    image: "https://images.unsplash.com/photo-1516924962500-2b4b2b8c6a66?w=400&h=500&fit=crop",
+    models: ["3m", "5m", "10m"],
   },
   {
     id: 4,
-    name: "Mariette Knit Skirt Pants(3 color)",
-    price: 56000,
-    image: "https://images.unsplash.com/photo-1594633312688-9c769af9b3ce?w=400&h=500&fit=crop",
-    colors: ["#6B6B6B", "#2E2E2E", "#000000"],
+    name: "Gator Cases Hard Shell Guitar Case",
+    price: 180000,
+    image: "https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=400&h=500&fit=crop",
+    models: ["Acoustic", "Electric"],
   },
 ];
 
 const bestProducts = [
   {
     id: 5,
-    name: "[*주문 폭주] Tundra Fur Hood Zip-Up(2 color)",
-    price: 74000,
-    image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&h=500&fit=crop",
-    colors: ["#BFBFBF", "#000000"],
+    name: "[*베스트셀러] Boss TU-3 Chromatic Tuner",
+    price: 125000,
+    image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=500&fit=crop",
+    models: ["Black"],
   },
   {
     id: 6,
-    name: "[*주문 폭주] Vellin Fur Padded Jacket (2 color)",
-    price: 109000,
-    image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=500&fit=crop",
-    colors: ["#857663", "#4D4C4C"],
+    name: "[*인기상품] Hercules Guitar Stand GS414B",
+    price: 45000,
+    image: "https://images.unsplash.com/photo-1516924962500-2b4b2b8c6a66?w=400&h=500&fit=crop",
+    models: ["Black"],
   },
   {
     id: 7,
-    name: "Forge Leather Padded Jumper(4온스, 2 color)",
-    price: 120000,
-    image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=500&fit=crop",
-    colors: ["#5C462C", "#000000"],
+    name: "Ernie Ball Regular Slinky Strings Set",
+    price: 15000,
+    image: "https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=400&h=500&fit=crop",
+    models: ["9-42", "10-46", "11-48"],
   },
   {
     id: 8,
-    name: "[*1000장 이상 누적 판매] Vesper Fur Hood Zip-Up(기모, 2 color)",
-    price: 33000,
-    image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&h=500&fit=crop",
-    colors: ["#4A4A4A", "#000000"],
+    name: "[*1000개 이상 판매] Guitar Capo",
+    price: 18000,
+    image: "https://images.unsplash.com/photo-1511735111819-9a3f7709049c?w=400&h=500&fit=crop",
+    models: ["Classic", "Pro"],
   },
 ];
 
@@ -67,7 +67,7 @@ const bestProducts = [
 function ProductCard({ product }: { product: typeof newProducts[0] }) {
   return (
     <a href="#" className="group block">
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-gray-100">
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-gray-800">
         <Image
           src={product.image}
           alt={product.name}
@@ -77,19 +77,20 @@ function ProductCard({ product }: { product: typeof newProducts[0] }) {
         />
       </div>
       <div className="mt-3 space-y-2">
-        <h3 className="text-sm font-medium leading-tight text-gray-900 line-clamp-2">
+        <h3 className="text-sm font-medium leading-tight text-gray-100 line-clamp-2">
           {product.name}
         </h3>
-        <p className="text-base font-semibold text-gray-900">
+        <p className="text-base font-semibold text-white">
           {product.price.toLocaleString()}원
         </p>
-        <div className="flex gap-1.5">
-          {product.colors.map((color, idx) => (
-            <div
+        <div className="flex flex-wrap gap-1.5">
+          {product.models.map((model, idx) => (
+            <span
               key={idx}
-              className="h-4 w-4 rounded-full border border-gray-300"
-              style={{ backgroundColor: color }}
-            />
+              className="rounded border border-gray-600 bg-gray-800 px-2 py-0.5 text-xs text-gray-300"
+            >
+              {model}
+            </span>
           ))}
         </div>
       </div>
@@ -99,13 +100,13 @@ function ProductCard({ product }: { product: typeof newProducts[0] }) {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-black">
       {/* 헤더 */}
-      <header className="sticky top-0 z-50 border-b border-gray-200 bg-white">
+      <header className="sticky top-0 z-50 border-b border-gray-800 bg-black">
         {/* 상단 배너 */}
         <div className="bg-black px-4 py-2 text-center text-xs text-white">
           <a href="#" className="hover:underline">
-            NEW ITEMS 5% SALE FOR 3 DAYS
+            신규 입고 악세서리 5% 할인 이벤트 진행중
           </a>
         </div>
 
@@ -113,17 +114,53 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4">
           <div className="flex h-16 items-center justify-between">
             <a href="/" className="flex items-center">
-              <Image
-                src="/tunetone-logo.svg"
-                alt="TuneTone"
-                width={120}
-                height={48}
-                priority
-                className="h-8 w-auto"
-              />
+              <svg
+                viewBox="0 0 300 100"
+                className="h-12 w-auto"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                preserveAspectRatio="xMidYMid meet"
+              >
+                {/* Icon: Crossed musical instruments - positioned at top */}
+                <g transform="translate(150, 20)">
+                  {/* Left element: Tuning fork (angled up-left) */}
+                  <g transform="translate(-20, 5) rotate(-25)">
+                    {/* Base circle with small hole in center */}
+                    <circle cx="0" cy="10" r="4.5" fill="white"/>
+                    <circle cx="0" cy="10" r="1.5" fill="black"/>
+                    {/* Two parallel slightly curved prongs extending upwards */}
+                    <path d="M-2.5 10 Q-3.5 6 -4.5 0" stroke="white" strokeWidth="2.8" fill="none" strokeLinecap="round"/>
+                    <path d="M2.5 10 Q3.5 6 4.5 0" stroke="white" strokeWidth="2.8" fill="none" strokeLinecap="round"/>
+                  </g>
+                  
+                  {/* Right element: Guitar neck (angled up-right, crosses at midpoint) */}
+                  <g transform="translate(20, 5) rotate(25)">
+                    {/* Elongated tapered shape */}
+                    <rect x="-3.5" y="0" width="7" height="16" rx="0.8" fill="white"/>
+                    {/* Three small solid dots near upper right tip - arranged vertically */}
+                    <circle cx="2.8" cy="2.5" r="1.2" fill="black"/>
+                    <circle cx="2.8" cy="5.5" r="1.2" fill="black"/>
+                    <circle cx="2.8" cy="8.5" r="1.2" fill="black"/>
+                  </g>
+                </g>
+                
+                {/* Text: TuneTone - positioned below icon */}
+                <text 
+                  x="150" 
+                  y="75" 
+                  fontFamily="Arial, sans-serif" 
+                  fontSize="20" 
+                  fontWeight="bold" 
+                  textAnchor="middle" 
+                  fill="white" 
+                  letterSpacing="0.8"
+                >
+                  TuneTone
+                </text>
+              </svg>
             </a>
             <div className="flex items-center gap-4">
-              <button className="text-gray-700">
+              <button className="text-gray-300 hover:text-white">
                 <svg
                   className="h-6 w-6"
                   fill="none"
@@ -138,7 +175,7 @@ export default function Home() {
                   />
                 </svg>
               </button>
-              <button className="relative text-gray-700">
+              <button className="relative text-gray-300 hover:text-white">
                 <svg
                   className="h-6 w-6"
                   fill="none"
@@ -152,11 +189,11 @@ export default function Home() {
                     d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
                   />
                 </svg>
-                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-black text-xs text-white">
+                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-white text-xs text-black">
                   0
                 </span>
               </button>
-              <button className="text-gray-700">
+              <button className="text-gray-300 hover:text-white">
                 <svg
                   className="h-6 w-6"
                   fill="none"
@@ -176,38 +213,44 @@ export default function Home() {
         </div>
 
         {/* 네비게이션 */}
-        <nav className="border-t border-gray-100 bg-white">
+        <nav className="border-t border-gray-800 bg-black">
           <div className="mx-auto max-w-7xl px-4">
             <div className="flex items-center justify-between overflow-x-auto py-3">
               <a
                 href="#"
-                className="whitespace-nowrap px-3 text-sm font-medium text-gray-700 hover:text-black"
+                className="whitespace-nowrap px-3 text-sm font-medium text-gray-300 hover:text-white"
               >
-                SHOP
+                STRAP
               </a>
               <a
                 href="#"
-                className="whitespace-nowrap px-3 text-sm font-medium text-gray-700 hover:text-black"
+                className="whitespace-nowrap px-3 text-sm font-medium text-gray-300 hover:text-white"
               >
-                COMMUNITY
+                PICK
               </a>
               <a
                 href="#"
-                className="whitespace-nowrap px-3 text-sm font-medium text-gray-700 hover:text-black"
+                className="whitespace-nowrap px-3 text-sm font-medium text-gray-300 hover:text-white"
               >
-                LOGIN
+                CABLE
               </a>
               <a
                 href="#"
-                className="whitespace-nowrap px-3 text-sm font-medium text-gray-700 hover:text-black"
+                className="whitespace-nowrap px-3 text-sm font-medium text-gray-300 hover:text-white"
               >
-                JOIN
+                CASE
               </a>
               <a
                 href="#"
-                className="whitespace-nowrap px-3 text-sm font-medium text-gray-700 hover:text-black"
+                className="whitespace-nowrap px-3 text-sm font-medium text-gray-300 hover:text-white"
               >
-                MYPAGE
+                STAND
+              </a>
+              <a
+                href="#"
+                className="whitespace-nowrap px-3 text-sm font-medium text-gray-300 hover:text-white"
+              >
+                ACCESSORY
               </a>
             </div>
           </div>
@@ -215,13 +258,13 @@ export default function Home() {
       </header>
 
       {/* 메인 배너 슬라이더 */}
-      <section className="relative h-[60vh] min-h-[400px] w-full bg-gray-100">
+      <section className="relative h-[60vh] min-h-[400px] w-full bg-gradient-to-b from-black via-gray-900 to-black">
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center">
-            <h2 className="mb-4 text-3xl font-light tracking-wider text-gray-900 md:text-4xl">
-              NEW COLLECTION
+            <h2 className="mb-4 text-3xl font-light tracking-wider text-white md:text-4xl">
+              TUNE TONE!
             </h2>
-            <p className="text-sm text-gray-600">Discover the latest trends</p>
+            {/* <p className="text-sm text-gray-400">프리미엄 악기 악세서리와 함께하는 음악 여정</p> */}
           </div>
         </div>
       </section>
@@ -229,12 +272,12 @@ export default function Home() {
       {/* NEW 섹션 */}
       <section className="mx-auto max-w-7xl px-4 py-12">
         <div className="mb-8 flex items-center justify-between">
-          <h2 className="text-2xl font-light tracking-wide text-gray-900">
-            NEW
+          <h2 className="text-2xl font-light tracking-wide text-white">
+            NEW ARRIVALS
           </h2>
           <a
             href="#"
-            className="text-sm font-medium text-gray-600 hover:text-black"
+            className="text-sm font-medium text-gray-400 hover:text-white"
           >
             MORE VIEW →
           </a>
@@ -249,12 +292,12 @@ export default function Home() {
       {/* BEST 섹션 */}
       <section className="mx-auto max-w-7xl px-4 py-12">
         <div className="mb-8 flex items-center justify-between">
-          <h2 className="text-2xl font-light tracking-wide text-gray-900">
-            BEST
+          <h2 className="text-2xl font-light tracking-wide text-white">
+            BEST SELLERS
           </h2>
           <a
             href="#"
-            className="text-sm font-medium text-gray-600 hover:text-black"
+            className="text-sm font-medium text-gray-400 hover:text-white"
           >
             MORE VIEW →
           </a>
@@ -267,24 +310,24 @@ export default function Home() {
       </section>
 
       {/* 푸터 */}
-      <footer className="border-t border-gray-200 bg-white">
+      <footer className="border-t border-gray-800 bg-black">
         <div className="mx-auto max-w-7xl px-4 py-12">
           <div className="space-y-8">
             {/* 링크 */}
             <div className="flex flex-wrap gap-6 text-sm">
-              <a href="#" className="text-gray-600 hover:text-black">
+              <a href="#" className="text-gray-400 hover:text-white">
                 TERMS OF USE
               </a>
-              <a href="#" className="text-gray-600 hover:text-black">
+              <a href="#" className="text-gray-400 hover:text-white">
                 PRIVACY POLICY
               </a>
-              <a href="#" className="text-gray-600 hover:text-black">
+              <a href="#" className="text-gray-400 hover:text-white">
                 SHOP GUIDE
               </a>
             </div>
 
             {/* 회사 정보 */}
-            <div className="space-y-2 text-xs text-gray-600">
+            <div className="space-y-2 text-xs text-gray-400">
               <p>MON-FRI 11:00-17:00</p>
               <p>WEEKEND, HOLIDAY OFF</p>
               <p className="mt-2">유선상담을 지원하지 않습니다.</p>
@@ -298,14 +341,14 @@ export default function Home() {
             <div className="flex gap-4">
               <a
                 href="#"
-                className="text-gray-600 hover:text-black"
+                className="text-gray-400 hover:text-white"
                 aria-label="Instagram"
               >
                 INSTAGRAM
               </a>
               <a
                 href="#"
-                className="text-gray-600 hover:text-black"
+                className="text-gray-400 hover:text-white"
                 aria-label="Facebook"
               >
                 FACEBOOK
